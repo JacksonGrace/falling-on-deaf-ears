@@ -33,8 +33,8 @@ const MODIFIERS = {
   "Tempo": [
     "Accelerando",
     "Ritardando",
-    "Much faster",
-    "Much slower",
+    "Instantly much faster",
+    "Instantly much slower",
   ],
   "Dynamics": [
     "Add periods of silence",
@@ -50,6 +50,7 @@ const MODIFIERS = {
     "Switch meter",
     "Three against two",
     "Play out of time",
+    "Emphasize beat 2",
     "Emphasize beat 3",
   ],
   "Key": [
