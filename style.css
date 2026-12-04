@@ -1,0 +1,117 @@
+/* A letterpress concert bill: heavy black type on flat coloured paper. */
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  background: #ffd400;
+  color: #000;
+  font-family: Besley, Clarendon, Rockwell, Georgia, serif;
+  font-weight: 500;
+}
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 0.2rem solid currentColor; outline-offset: 0.25rem; }
+
+/* Setup */
+
+#setup {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 5vw, 5rem);
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.75rem); font-weight: 900; line-height: 1.05; }
+#intro { max-width: 38rem; font-size: 1.2rem; line-height: 1.5; }
+label { display: block; margin-top: 1rem; font-size: 1.05rem; }
+
+#seed {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-bottom: 0.5rem solid #000;
+  border-radius: 0;
+  background: none;
+  font-size: min(12.5vw, 10rem);
+  font-weight: 900;
+  line-height: 1.2;
+}
+#seed::placeholder { color: #000; opacity: 0.16; }
+#seed:focus { outline: none; border-color: #c4161c; }
+
+#seed-error { min-height: 1.5em; margin: 0.5rem 0; font-weight: 900; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+.actions button {
+  padding: 0.7rem 1.5rem 0.8rem;
+  border: 0.2rem solid #000;
+  background: none;
+  font-size: 1.25rem;
+}
+.actions .primary { background: #000; color: #ffd400; font-weight: 900; }
+
+/* Performance */
+
+#stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+#stage > * { position: relative; }
+#stage > #flood { position: absolute; inset: 0; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2vmin 4vmin 0;
+}
+#timer {
+  font-size: clamp(2.5rem, 11vmin, 7rem);
+  font-weight: 900;
+  line-height: 1.1;
+}
+/* Equal-width digits keep the timer from jittering. */
+#timer span { display: inline-block; width: 0.72em; text-align: center; }
+#stop {
+  padding: 0.5rem 1rem;
+  border: 0;
+  background: none;
+  font-size: 1.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+#cue {
+  flex: 1;
+  min-height: 0;
+  margin: 2vmin 4vmin 4vmin;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#cue-text { padding-bottom: 0.12em; font-weight: 900; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+/* The typeface has no flat or sharp, so the stand-in needs thickening. */
+.accidental { -webkit-text-stroke: 0.05em; }
+#cue.with-shape { gap: 3vmin; }
+#cue.with-shape #cue-text { font-size: clamp(1.5rem, 6vmin, 4rem); }
+#cue-shape {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.42;
+  stroke-linecap: round;
+}
+
+#bar { height: 7vmin; }
+#bar-fill { height: 100%; background: currentColor; transform-origin: left; }

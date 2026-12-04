@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Improvisation Game</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path fill='%23ffd400' d='M0 0h8v8H0z'/><path d='M1 6h3v1H1zM4 3h3v1H4z'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="setup">
+    <h1 id="heading">Improvisation Game</h1>
+    <p id="intro">Start playing anything you like. After 20 seconds an instruction appears. Follow it until the next one replaces it, then forget it. At 5 minutes you’ll see how to end, and you can take as long as you need.</p>
+    <form id="seed-form" novalidate>
+      <label for="seed">Enter a 10-digit seed. The same seed always gives the same instructions.</label>
+      <input id="seed" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="0000000000" aria-describedby="seed-error">
+      <p id="seed-error" role="alert"></p>
+      <div class="actions">
+        <button class="primary">Start playing</button>
+        <button type="button" id="random-seed">Use a random seed</button>
+      </div>
+    </form>
+  </main>
+
+  <main id="stage" hidden>
+    <div id="flood"></div>
+    <header>
+      <span id="timer" role="timer">0:00</span>
+      <button type="button" id="stop">Stop</button>
+    </header>
+    <div id="cue" aria-live="assertive">
+      <p id="cue-text"></p>
+      <svg id="cue-shape" aria-hidden="true" hidden></svg>
+    </div>
+    <div id="bar"><div id="bar-fill"></div></div>
+  </main>
+
+  <script src="modifiers.js"></script>
+  <script src="schedule.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
