@@ -22,13 +22,19 @@ button { cursor: pointer; }
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 1.5rem;
-  padding: clamp(1.25rem, 5vw, 5rem);
+  gap: 1.1rem;
+  padding: clamp(1.25rem, 3vh, 5rem) clamp(1.25rem, 5vw, 5rem);
 }
 
-h1 { font-size: clamp(2rem, 5vw, 3.75rem); font-weight: 900; line-height: 1.05; }
-#intro { max-width: 38rem; font-size: 1.2rem; line-height: 1.5; }
-label { display: block; margin-top: 1rem; font-size: 1.05rem; }
+h1 { font-size: clamp(2rem, min(5vw, 8vh), 3.75rem); font-weight: 900; line-height: 1.05; }
+#result { font-size: 1.75rem; font-weight: 900; line-height: 1.2; }
+#instructions { display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; line-height: 1.45; }
+#instructions section { flex: 1 1 16rem; max-width: 42rem; }
+#instructions section + section { flex: 2 1 28rem; }
+h2 { margin-bottom: 0.4rem; font-size: 1.3rem; font-weight: 900; }
+ol, ul { padding-left: 1.3rem; }
+li + li { margin-top: 0.4rem; }
+label { display: block; font-size: 1.05rem; }
 
 #seed {
   display: block;
@@ -38,14 +44,14 @@ label { display: block; margin-top: 1rem; font-size: 1.05rem; }
   border-bottom: 0.5rem solid #000;
   border-radius: 0;
   background: none;
-  font-size: min(12.5vw, 10rem);
+  font-size: min(12.5vw, 17vh, 10rem);
   font-weight: 900;
   line-height: 1.2;
 }
 #seed::placeholder { color: #000; opacity: 0.16; }
 #seed:focus { outline: none; border-color: #c4161c; }
 
-#seed-error { min-height: 1.5em; margin: 0.5rem 0; font-weight: 900; }
+#seed-error { min-height: 1.5em; margin: 0.25rem 0; font-weight: 900; }
 
 .actions { display: flex; flex-wrap: wrap; gap: 1rem; }
 .actions button {

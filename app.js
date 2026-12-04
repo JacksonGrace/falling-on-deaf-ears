@@ -33,7 +33,7 @@ $("seed-form").addEventListener("submit", (event) => {
 // Performance
 
 function start(seed) {
-  schedule = [{ at: 0, text: "Start playing" }, ...createSchedule(seed)];
+  schedule = [{ at: 0, text: "Play a repetitive idea" }, ...createSchedule(seed)];
   shown = null;
   $("setup").hidden = true;
   $("stage").hidden = false;
@@ -122,8 +122,9 @@ $("stop").addEventListener("click", () => {
   wakeLock = null;
   $("stage").hidden = true;
   $("setup").hidden = false;
-  $("heading").textContent = `You played for ${formatTime(seconds)}`;
-  $("intro").textContent = "Play the same seed again, or enter a new one.";
+  $("result").hidden = false;
+  $("result").textContent = `You played for ${formatTime(seconds)}. Stop the recording and listen.`;
+  window.scrollTo(0, 0);
 });
 
 function formatTime(seconds) {

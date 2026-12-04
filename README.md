@@ -1,17 +1,15 @@
-# Improvisation Game
+# Falling on Deaf Ears
 
-Directs a keyboard player through an improvisation of about 5 minutes.
+A piece for one keyboard player who can't hear what they're playing. A 10-digit seed decides which directions appear on screen and when, so the same seed always gives the same piece to respond to.
 
-1. Enter a 10-digit seed and start playing anything you like.
-2. After 20 seconds an instruction appears. A new one replaces it every 20 to 40 seconds. Only follow the one on screen.
-3. At 5 minutes you're told how to end. Take as long as you need, then press Enter or click Finish.
+A new direction appears every 20 to 40 seconds. At 5 minutes the player is told how to end, and takes as long as they need.
 
-The same seed always gives the same instructions at the same times.
+Full instructions for the performer are on the start screen.
 
 ## Run it
 
 Download the files and open `index.html` in a browser. There is nothing to install.
 
-## Change the instructions
+## Change the directions
 
 They're all in `modifiers.js`. Adding, removing or reordering them changes what existing seeds produce.

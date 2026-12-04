@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Improvisation Game</title>
+  <title>Falling on Deaf Ears</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path fill='%23ffd400' d='M0 0h8v8H0z'/><path d='M1 6h3v1H1zM4 3h3v1H4z'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,10 +12,28 @@
 </head>
 <body>
   <main id="setup">
-    <h1 id="heading">Improvisation Game</h1>
-    <p id="intro">Start playing anything you like. After 20 seconds an instruction appears. Follow it until the next one replaces it, then forget it. At 5 minutes you’ll see how to end, and you can take as long as you need.</p>
+    <h1>Falling on Deaf Ears</h1>
+    <p id="result" role="status" hidden></p>
+    <div id="instructions">
+      <section>
+        <h2>Setup</h2>
+        <ol>
+          <li>Set up recording from your keyboard, with the sound off so you can’t hear yourself play.</li>
+          <li>Put this screen where you can see it while playing, then type in a 10-digit seed.</li>
+        </ol>
+      </section>
+      <section>
+        <h2>Playing the piece</h2>
+        <ul>
+          <li>Begin by playing a repetitive idea, then follow the directions on screen to the best of your ability.</li>
+          <li>Make sure to at least alter your playing to match what is instructed, but do not feel limited to modifying it only in the ways shown.</li>
+          <li>As much as possible, make it sound like a cohesive composition, not an “improvisation game.” Fight against the randomness of the directions. It is your choice how, when, or if to end a previous direction, though cohesiveness will likely come from holding on to them for periods of time.</li>
+          <li>At 5 minutes you’ll see how to end. Take as long as you need.</li>
+        </ul>
+      </section>
+    </div>
     <form id="seed-form" novalidate>
-      <label for="seed">Enter a 10-digit seed. The same seed always gives the same instructions.</label>
+      <label for="seed">10-digit seed. The same seed always gives the same directions.</label>
       <input id="seed" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="0000000000" aria-describedby="seed-error">
       <p id="seed-error" role="alert"></p>
       <div class="actions">
