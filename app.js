@@ -33,7 +33,7 @@ $("seed-form").addEventListener("submit", (event) => {
 // Performance
 
 function start(seed) {
-  schedule = [{ at: 0, text: "Play a repetitive idea" }, ...createSchedule(seed)];
+  schedule = [{ at: 0, text: "Repeat this idea or one of your own", score: true }, ...createSchedule(seed)];
   shown = null;
   $("setup").hidden = true;
   $("stage").hidden = false;
@@ -68,7 +68,8 @@ function show(index) {
   $("stage").style.color = isEnding ? "#fff" : "#000";
   $("bar").style.visibility = isEnding ? "hidden" : "visible";
   $("cue-text").innerHTML = shown.text.replace(/[♭♯]/g, '<span class="accidental">$&</span>');
-  $("cue").classList.toggle("with-shape", Boolean(shown.lines));
+  $("cue").classList.toggle("with-picture", hasPicture(shown));
+  $("cue-score").hidden = !shown.score;
   $("cue-shape").toggleAttribute("hidden", !shown.lines);
   if (shown.lines) drawShape(shown.lines);
   fitText();
@@ -91,11 +92,15 @@ function show(index) {
   }
 }
 
+function hasPicture(step) {
+  return Boolean(step.lines || step.score);
+}
+
 // Makes the instruction as large as the space allows without breaking words.
 function fitText() {
   const text = $("cue-text");
   text.style.fontSize = "";
-  if (!shown || shown.lines) return;
+  if (!shown || hasPicture(shown)) return;
   let low = 16;
   let high = $("cue").clientHeight;
   while (high - low > 1) {
